@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  /* Page & Surface Backgrounds */
+  --bg-page: #f4f7ff;
+  --bg-page-alt: #f8faff;
+  --bg-surface: #ffffff;
+  --bg-surface-glass: rgba(255, 255, 255, 0.86);
+  --bg-lavender-tint: #eceeff;
+  --bg-lavender-pill: #eae8ff;
+  --bg-showcase: #e8ecff;
+
+  /* Brand & Accent Colors */
+  --brand-purple: #5b3df5;
+  --brand-indigo: #4f46e5;
+  --brand-blue: #2563eb;
+  --brand-sky: #3b82f6;
+  --brand-cyan: #22d3ee;
+
+  /* Text Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-brand: #ffffff;
+
+  /* Borders & Dividers */
+  --border-subtle: #e2e8f0;
+  --border-lavender: #d8ddff;
+  --border-glass: rgba(255, 255, 255, 0.9);
+
+  /* Icon Tile Tints */
+  --tint-purple-bg: #ede9fe;
+  --tint-purple-fg: #6d28d9;
+  --tint-blue-bg: #dbeafe;
+  --tint-blue-fg: #2563eb;
+  --tint-green-bg: #dcfce7;
+  --tint-green-fg: #16a34a;
+  --tint-amber-bg: #fef3c7;
+  --tint-amber-fg: #ea580c;
+  --tint-indigo-bg: #e0e7ff;
+  --tint-indigo-fg: #4338ca;
+
+  /* Shadows */
+  --shadow-card: 0 10px 30px -10px rgba(79, 70, 229, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 18px 36px -10px rgba(79, 70, 229, 0.2);
+  --shadow-btn-brand: 0 10px 24px -6px rgba(79, 70, 229, 0.45);
+  --shadow-orb: 0 20px 50px -8px rgba(79, 70, 229, 0.45);
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable Theme Utility Classes */
+.bg-brand-gradient {
+  background: linear-gradient(95deg, var(--brand-purple) 0%, var(--brand-indigo) 45%, var(--brand-blue) 100%);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(95deg, var(--brand-purple) 0%, var(--brand-indigo) 45%, var(--brand-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-page-backdrop {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(91, 61, 245, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 78% 16%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 55%, rgba(129, 140, 248, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 80% 88%, rgba(91, 61, 245, 0.09) 0%, transparent 40%);
+}
+
+.bg-showcase-surface {
+  background: linear-gradient(135deg, #eef1ff 0%, #e5eaff 50%, #edf2ff 100%);
+}
+
+.bg-cta-banner {
+  background: linear-gradient(100deg, #4338ca 0%, #5b3df5 42%, #2563eb 100%);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.shadow-brand-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-brand-btn {
+  box-shadow: var(--shadow-btn-brand);
+}
+
+
+/* AI WorksForce Homepage Enhancements */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(91, 61, 245, 0.18);
+  color: #10183e;
+}
+
+/* Soft floating animation */
+@keyframes aw-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.aw-float {
+  animation: aw-float 5s ease-in-out infinite;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .bg-page-backdrop {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(91,61,245,.08), transparent 40%),
+      radial-gradient(circle at 90% 30%, rgba(37,99,235,.08), transparent 40%);
+  }
+}

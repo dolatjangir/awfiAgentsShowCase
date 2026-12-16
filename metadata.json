@@ -1,0 +1,6 @@
+{
+  "name": "AWFI Guided Project Lab",
+  "description": "A Practical Project Lab to Build Real Skills, Live Projects and Earning Opportunities — AI WorksForce Club.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
