@@ -150,3 +150,26 @@ a {
       radial-gradient(circle at 90% 30%, rgba(37,99,235,.08), transparent 40%);
   }
 }
+
+
+/* for header */
+
+@keyframes megaMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-menu-panel {
+  animation: megaMenuEnter 220ms ease-out forwards;
+}
+
+.mega-menu-content {
+  animation: megaMenuEnter 250ms ease-out both;
+}
