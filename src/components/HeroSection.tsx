@@ -152,25 +152,25 @@ const industryCards = [
   {
     title: "Real Estate",
     description: "Automate leads, site visit follow-ups & client support.",
-    icon: Building2,
+    img: "/icons/house.png",
     symbol: "⌂",
   },
   {
     title: "Recruitment",
     description: "Source, screen & schedule candidates automatically.",
-    icon: ClipboardList,
+    img: "/icons/clipboard.png",
     symbol: "✦",
   },
   {
     title: "Education",
     description: "Handle enquiries, admissions & student support 24/7.",
-    icon: GraduationCap,
+    img: "/icons/graduation-cap.png",
     symbol: "◆",
   },
   {
     title: "Healthcare",
     description: "Appointment booking, reminders & support.",
-    icon: HeartPulse,
+     img: "/icons/heartbeat-icon.png",
     symbol: "♥",
   },
 ];
@@ -462,11 +462,11 @@ export default function HeroSection() {
       <section className="relative mx-auto max-w-[1450px] px-5 pb-8 pt-12 sm:px-8 lg:px-10 lg:pt-16">
         <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="relative z-10">
-            <span className="inline-flex rounded-full bg-[#e9eaff] px-4 py-1 text-[11px] font-extrabold uppercase tracking-wide text-indigo-700">
+            <span className="inline-flex rounded-full  bg-gradient-to-r from-purple-200/50 to-indigo-200/50 px-4 py-1 text-sm  font-bold uppercase tracking-wide text-indigo-700">
               Our Platform
             </span>
 
-            <h2 className="mt-4 max-w-[560px] text-3xl font-black leading-[1.12] tracking-tight text-[#10183e] sm:text-4xl lg:text-[42px]">
+            <h2 className="mt-4 max-w-[560px] text-3xl font-black font-bold leading-[1.12] tracking-normal text-[#10183e] sm:text-4xl lg:text-[42px]">
               A Complete <span className="text-brand-gradient">AI Workforce</span>
               <br className="hidden sm:block" /> for Your Business
             </h2>
@@ -498,10 +498,10 @@ export default function HeroSection() {
                       <Icon size={22} fill="currentColor" />
                     </div>
                     <div>
-                      <h3 className="text-[11px] font-extrabold text-slate-900">
+                      <h3 className="text-[13px] font-bold text-slate-900">
                         {service.title}
                       </h3>
-                      <p className="mt-0.5 text-[10px] leading-[1.4] text-slate-600">
+                      <p className="mt-0.5 text-[12px] leading-[1.4] text-slate-600">
                         {service.description}
                       </p>
                     </div>
@@ -591,28 +591,28 @@ export default function HeroSection() {
       </section>
 
       {/* AUTOMATION SHOWCASE */}
-      <section className="mx-auto max-w-[1450px] px-5 py-3 sm:px-8 lg:px-10">
-        <div className="rounded-[35px] bg-showcase-surface p-5 shadow-[0_15px_50px_rgba(79,70,229,0.07)] sm:p-7 lg:p-8">
+      <section className="mx-auto max-w-[1450px] px-5 py-3 sm:px-8 lg:px-16">
+        <div className="rounded-[35px] bg-showcase-surface-middle p-5 shadow-[0_15px_50px_rgba(79,70,229,0.07)] sm:p-7 lg:p-8">
           <div className="grid items-center gap-5 lg:grid-cols-[1.12fr_2fr]">
             <div>
-              <span className="inline-flex rounded-full bg-gradient-to-r from-purple-100 to-indigo-100 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-indigo-700">
+              <span className="inline-flex rounded-full bg-gradient-to-r from-purple-200 to-indigo-200 px-4 py-1.5 text-[14px] font-bold uppercase tracking-wider text-indigo-700">
                 Automation Showcase
               </span>
 
-              <h2 className="mt-3 text-2xl font-black leading-[1.1] tracking-tight text-[#11183f] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold leading-[1.1] tracking-normal text-[#11183f] sm:text-4xl">
                 Real Automations.
                 <br />
                 Real <span className="text-brand-gradient">Business Impact.</span>
               </h2>
 
-              <p className="mt-2 max-w-[330px] text-[13px] leading-relaxed text-slate-700">
+              <p className="mt-2 max-w-[330px] text-[14px] leading-relaxed text-slate-700">
                 Explore ready-to-use AI automations that save time, reduce
                 costs and drive growth.
               </p>
 
               <Link
                 href="/automations"
-                className="bg-brand-gradient mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow-brand-btn transition hover:-translate-y-1"
+                className="bg-brand-gradient mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-brand-btn transition hover:-translate-y-1"
               >
                 Explore All Automations <ArrowRight size={16} />
               </Link>
@@ -630,7 +630,7 @@ export default function HeroSection() {
                     <div>
                       <div className="mb-3 flex items-center justify-center gap-3">
                         <div
-                          className={`flex h-12 w-12 items-center justify-center ${
+                          className={`flex h-13 w-13 items-center justify-center ${
                             workflow.color === "green"
                               ? "text-emerald-500"
                               : workflow.color === "purple"
@@ -642,7 +642,7 @@ export default function HeroSection() {
                         </div>
                         <ArrowRight size={24} className="text-indigo-600" />
                         <div
-                          className={`flex h-12 w-12 items-center justify-center ${
+                          className={`flex h-13 w-13 items-center justify-center ${
                             workflow.secondColor === "orange"
                               ? "text-orange-600"
                               : workflow.secondColor === "green"
@@ -654,17 +654,17 @@ export default function HeroSection() {
                         </div>
                       </div>
 
-                      <h3 className="text-center text-[13px] font-extrabold text-slate-900">
+                      <h3 className="text-center text-[15px] font-bold text-slate-900">
                         {workflow.title}
                       </h3>
-                      <p className="mt-1 text-center text-[11px] leading-[1.45] text-slate-600">
+                      <p className="my-1 text-center text-[12px] font-semibold leading-[1.45] text-slate-800">
                         {workflow.description}
                       </p>
                     </div>
 
                     <Link
                       href="/automations"
-                      className="mt-3 flex items-center justify-center gap-2 rounded-full bg-indigo-50 py-2 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-100"
+                      className="mt-4 flex items-center justify-center gap-2 rounded-full bg-indigo-50 py-2 text-[13px] font-bold text-indigo-700 transition hover:bg-indigo-100"
                     >
                       View Workflow <ArrowRight size={14} />
                     </Link>
@@ -680,10 +680,10 @@ export default function HeroSection() {
       <section className="mx-auto max-w-[1370px] px-5 py-3 sm:px-8 lg:px-10">
         <div className="grid grid-cols-2 gap-4 rounded-full border border-indigo-100 bg-white/80 px-5 py-5 shadow-[0_8px_25px_rgba(79,70,229,0.09)] sm:grid-cols-4 sm:px-8">
           {[
-            { value: "500+", label: "Automations Deployed", icon: Users },
-            { value: "50+", label: "AI Agents Built", icon: Bot },
-            { value: "20+", label: "Industries Served", icon: Building2 },
-            { value: "3.2×", label: "Avg. Productivity Gain", icon: TrendingUp },
+            { value: "50+", label: "Automations Deployed", icon: Users },
+            { value: "10+", label: "AI Agents Built", icon: Bot },
+            { value: "10+", label: "Industries Served", icon: Building2 },
+            { value: "2.3×", label: "Avg. Productivity Gain", icon: TrendingUp },
           ].map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -716,24 +716,24 @@ export default function HeroSection() {
 
       {/* INDUSTRY SECTION */}
       <section className="mx-auto max-w-[1450px] px-5 pb-6 pt-5 sm:px-8 lg:px-10">
-        <h2 className="mb-3 text-center text-2xl font-black tracking-tight text-[#10183e] sm:text-3xl">
-          Built for <span className="text-brand-gradient">Every Industry</span>
+        <h2 className="mb-3 text-center text-2xl font-black font-bold tracking-tight text-[#10183e] sm:text-3xl">
+          Built for <span className="text-brand-gradient">Every Industry</span> 
         </h2>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {industryCards.map((industry, index) => {
-            const Icon = industry.icon;
+           
             return (
               <Link
                 href="/use-cases"
                 key={industry.title}
-                className="group relative flex min-h-[105px] items-center justify-between overflow-hidden rounded-[25px] border border-white bg-gradient-to-br from-[#e9eaff] to-[#f3f4ff] p-4 transition hover:-translate-y-1 hover:shadow-brand-card"
+                className="group relative flex min-h-[105px] items-center justify-between overflow-hidden rounded-[25px]  bg-showcase-surface-middle p-4 transition hover:-translate-y-1 hover:shadow-brand-card"
               >
                 <div className="relative z-10 max-w-[68%]">
-                  <h3 className="text-[13px] font-extrabold text-slate-900">
+                  <h3 className="text-lg font-bold text-slate-900 ">
                     {industry.title}
                   </h3>
-                  <p className="mt-1 text-[10px] leading-[1.5] text-slate-700">
+                  <p className="mt-1 text-[12px] leading-[1.2] text-slate-900">
                     {industry.description}
                   </p>
                 </div>
@@ -749,7 +749,7 @@ export default function HeroSection() {
                           : "text-pink-600"
                   }`}
                 >
-                  <Icon size={55} strokeWidth={1.7} />
+                  <img src={industry.img} alt={industry.title} className="h-full w-full object-contain" />
                 </div>
               </Link>
             );
@@ -758,7 +758,7 @@ export default function HeroSection() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="relative mx-auto max-w-[1450px] px-5 pb-7 pt-1 sm:px-8 lg:px-10">
+      <section className="relative mx-auto max-w-[1450px] px-5 pb-7 pt-1 sm:px-8 lg:px-18">
         <div className="grid items-center gap-5 lg:grid-cols-[1fr_170px_1fr]">
           <div className="relative rounded-[35px] border border-indigo-50 bg-white/65 p-5 shadow-sm sm:p-6">
             <Quote
@@ -766,32 +766,32 @@ export default function HeroSection() {
               fill="currentColor"
               className="mb-2 text-indigo-600"
             />
-            <p className="text-[12px] leading-[1.65] text-slate-900 sm:text-[13px]">
+            <p className="text-[12px] leading-[1.65] text-slate-900 sm:text-[15px]">
               {testimonials[testimonial].quote}
             </p>
             <div className="mt-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-200 to-purple-300 text-xs font-black text-indigo-800">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-200 to-purple-300 text-xs font-black text-indigo-800">
                   {testimonials[testimonial].avatar}
                 </div>
                 <div>
-                  <p className="text-[11px] font-extrabold text-slate-900">
+                  <p className="text-sm font-bold text-slate-900">
                     {testimonials[testimonial].name}
                   </p>
-                  <p className="text-[9px] text-slate-600">
+                  <p className="text-xs text-slate-900">
                     {testimonials[testimonial].role}
                   </p>
                 </div>
               </div>
-              <div className="whitespace-nowrap text-[13px] tracking-tight text-amber-400">
+              <div className="whitespace-nowrap text-2xl tracking-tight text-amber-400">
                 ★★★★★
               </div>
             </div>
           </div>
 
           <div className="relative hidden flex-col items-center justify-center lg:flex">
-            <div className="flex h-36 w-36 items-center justify-center rounded-full border border-indigo-100 bg-white shadow-[0_15px_35px_rgba(79,70,229,0.17)]">
-                                        <img src="/awfi-logo.png" className="h-full w-full object-contain" />
+            <div className="flex h-60 w-60 items-center justify-center">
+                                        <img src="/circuit-globe-icon.png" className="h-full w-full object-contain" />
 
             </div>
             <div className="mt-3 flex gap-2">
@@ -816,24 +816,24 @@ export default function HeroSection() {
               fill="currentColor"
               className="mb-2 text-indigo-600"
             />
-            <p className="text-[12px] leading-[1.65] text-slate-900 sm:text-[13px]">
+            <p className="text-[12px] leading-[1.65] text-slate-900 sm:text-[15px]">
               {testimonials[(testimonial + 1) % testimonials.length].quote}
             </p>
             <div className="mt-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-indigo-200 text-xs font-black text-indigo-800">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-indigo-200 text-xs font-black text-indigo-800">
                   {testimonials[(testimonial + 1) % testimonials.length].avatar}
                 </div>
                 <div>
-                  <p className="text-[11px] font-extrabold text-slate-900">
+                  <p className="text-sm font-bold text-slate-900">
                     {testimonials[(testimonial + 1) % testimonials.length].name}
                   </p>
-                  <p className="text-[9px] text-slate-600">
+                  <p className="text-xs text-slate-900">
                     {testimonials[(testimonial + 1) % testimonials.length].role}
                   </p>
                 </div>
               </div>
-              <div className="whitespace-nowrap text-[13px] tracking-tight text-amber-400">
+              <div className="whitespace-nowrap text-2xl tracking-tight text-amber-400">
                 ★★★★★
               </div>
             </div>
@@ -869,7 +869,7 @@ export default function HeroSection() {
         </div>
 
         {/* Desktop testimonial controls */}
-        <div className="absolute left-0 top-1/2 hidden -translate-x-1/2 lg:block">
+        <div className="absolute left-7 top-20 hidden -translate-x-1/2 lg:block">
           <button
             onClick={previousTestimonial}
             aria-label="Previous testimonial"
@@ -878,7 +878,7 @@ export default function HeroSection() {
             <ChevronLeft size={22} />
           </button>
         </div>
-        <div className="absolute right-0 top-1/2 hidden translate-x-1/2 lg:block">
+        <div className="absolute right-7 top-20 hidden translate-x-1/2 lg:block">
           <button
             onClick={nextTestimonial}
             aria-label="Next testimonial"
