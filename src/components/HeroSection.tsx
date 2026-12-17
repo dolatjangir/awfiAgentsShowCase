@@ -39,6 +39,7 @@ import {
   FileText,
   Mail,
 } from "lucide-react";
+import ProjectLabs from "./ProjectLabs";
 
 const industries = [
   { name: "Real Estate", icon: Building2 },
@@ -234,90 +235,9 @@ export default function HeroSection() {
 
   return (
     <main className="bg-page-backdrop min-h-screen overflow-hidden text-[#10183e]">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-white/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[70px] max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="shrink-0">
-            <BrandLogo />
-          </Link>
-
-          <nav className="hidden items-center gap-1 xl:flex">
-            <Link
-              href="/"
-              className="rounded-full bg-[#ecebff] px-5 py-2 text-sm font-bold text-[#3825df]"
-            >
-              Home
-            </Link>
-
-            {[
-              ["AI Agents", "/ai-agents", true],
-              ["Automations", "/automations", false],
-              ["Use Cases", "/use-cases", true],
-              ["Showcase", "/showcase", false],
-              ["Resources", "/resources", true],
-            ].map(([label, href, dropdown]) => (
-              <Link
-                key={String(label)}
-                href={String(href)}
-                className="flex items-center gap-1 rounded-full px-4 py-2 text-[13px] font-semibold text-slate-800 transition hover:bg-indigo-50 hover:text-indigo-600"
-              >
-                {label}
-                {dropdown && <ChevronDown size={14} />}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden xl:block">
-            <Link
-              href="/contact"
-              className="bg-brand-gradient shadow-brand-btn flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
-            >
-              Book a Demo <ArrowRight size={17} />
-            </Link>
-          </div>
-
-          <button
-            onClick={() => setMobileMenu(!mobileMenu)}
-            className="rounded-xl border border-indigo-100 p-2 text-indigo-700 xl:hidden"
-            aria-label="Toggle navigation"
-          >
-            {mobileMenu ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {mobileMenu && (
-          <div className="absolute left-0 right-0 top-full border-t border-indigo-100 bg-white p-5 shadow-xl xl:hidden">
-            <nav className="flex flex-col gap-2">
-              {[
-                ["Home", "/"],
-                ["AI Agents", "/ai-agents"],
-                ["Automations", "/automations"],
-                ["Use Cases", "/use-cases"],
-                ["Showcase", "/showcase"],
-                ["Resources", "/resources"],
-              ].map(([label, href]) => (
-                <Link
-                  key={label}
-                  href={href}
-                  onClick={() => setMobileMenu(false)}
-                  className="rounded-lg px-4 py-3 text-sm font-semibold hover:bg-indigo-50"
-                >
-                  {label}
-                </Link>
-              ))}
-              <Link
-                href="/contact"
-                className="bg-brand-gradient mt-2 rounded-xl px-4 py-3 text-center font-bold text-white"
-              >
-                Book a Demo
-              </Link>
-            </nav>
-          </div>
-        )}
-      </header>
-
+  
       {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-[1500px] px-5 pb-8 pt-9 sm:px-8 lg:px-10 lg:pb-10 lg:pt-10">
+      <section className="relative mx-auto max-w-[1500px] px-5 pb-8 pt-9 sm:px-8 lg:px-10 lg:pb-10 lg:pt-22">
         <div className="grid items-center gap-5 lg:grid-cols-[1.08fr_0.92fr]">
           {/* Hero content */}
           <div className="relative z-10">
@@ -435,7 +355,7 @@ export default function HeroSection() {
       <section className="relative z-20 mx-auto -mt-1 max-w-[1450px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col items-center justify-between gap-5 rounded-full border border-indigo-100 bg-white/85 px-6 py-4 shadow-[0_8px_25px_rgba(79,70,229,0.08)] backdrop-blur-xl lg:flex-row lg:gap-3 lg:px-10">
           <div className="text-center text-sm font-extrabold leading-tight text-[#111a49] lg:text-left">
-            Trusted by <span className="text-brand-gradient">500+</span>
+            Trusted by <span className="text-brand-gradient">20+</span>
             <br className="hidden lg:block" /> Growing Businesses
           </div>
 
@@ -459,136 +379,7 @@ export default function HeroSection() {
       </section>
 
       {/* PLATFORM SECTION */}
-      <section className="relative mx-auto max-w-[1450px] px-5 pb-8 pt-12 sm:px-8 lg:px-10 lg:pt-16">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative z-10">
-            <span className="inline-flex rounded-full  bg-gradient-to-r from-purple-200/50 to-indigo-200/50 px-4 py-1 text-sm  font-bold uppercase tracking-wide text-indigo-700">
-              Our Platform
-            </span>
-
-            <h2 className="mt-4 max-w-[560px] text-3xl font-black font-bold leading-[1.12] tracking-normal text-[#10183e] sm:text-4xl lg:text-[42px]">
-              A Complete <span className="text-brand-gradient">AI Workforce</span>
-              <br className="hidden sm:block" /> for Your Business
-            </h2>
-
-            <p className="mt-3 max-w-[490px] text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-              Combine AI Agents and intelligent automations to run your sales,
-              support, and operations — all in one platform.
-            </p>
-
-            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <div
-                    key={service.title}
-                    className="group flex min-h-[68px] items-center gap-3 rounded-2xl border border-indigo-100/80 bg-white/65 p-3 transition hover:-translate-y-1 hover:bg-white hover:shadow-brand-card"
-                  >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                        service.color === "purple"
-                          ? "bg-purple-100 text-purple-700"
-                          : service.color === "blue"
-                            ? "bg-blue-100 text-blue-700"
-                            : service.color === "green"
-                              ? "bg-emerald-100 text-emerald-600"
-                              : "bg-orange-100 text-orange-600"
-                      }`}
-                    >
-                      <Icon size={22} fill="currentColor" />
-                    </div>
-                    <div>
-                      <h3 className="text-[13px] font-bold text-slate-900">
-                        {service.title}
-                      </h3>
-                      <p className="mt-0.5 text-[12px] leading-[1.4] text-slate-600">
-                        {service.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Platform orbit illustration */}
-          <div className="relative mx-auto flex min-h-[350px] w-full max-w-[540px] items-center justify-center sm:min-h-[420px]">
-            <div className="absolute inset-10 rounded-full border border-dashed border-indigo-300/80" />
-            <div className="absolute inset-16 rounded-full border border-indigo-200/50" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(99,102,241,0.10),transparent_65%)]" />
-
-            <div className="absolute left-1/2 top-1/2 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-gradient-to-br from-indigo-500 via-blue-600 to-purple-700 shadow-[0_0_50px_rgba(79,70,229,0.45)] sm:h-40 sm:w-40">
-              <div className="absolute inset-2 rounded-full border border-white/30" />
-                           <img src="/awfi-logo.png" className="h-full w-full object-contain" />
-
-            </div>
-
-            {[
-              {
-                title: "AI Calling Agent",
-                icon: Phone,
-                position: "left-1/2 top-0 -translate-x-1/2",
-                color: "purple",
-              },
-              {
-                title: "CRM Automation",
-                icon: Database,
-                position: "left-0 top-[20%]",
-                color: "green",
-              },
-              {
-                title: "AI Chat Agent",
-                icon: MessageSquare,
-                position: "right-0 top-[20%]",
-                color: "blue",
-              },
-              {
-                title: "Workflow Automation",
-                icon: Zap,
-                position: "left-0 bottom-[20%]",
-                color: "orange",
-              },
-              {
-                title: "AI Sales Agent",
-                icon: Users,
-                position: "right-0 bottom-[20%]",
-                color: "green",
-              },
-              {
-                title: "AI Research Agent",
-                icon: BarChart3,
-                position: "left-1/2 bottom-0 -translate-x-1/2",
-                color: "purple",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className={`absolute ${item.position} z-10 flex max-w-[155px] items-center gap-2 rounded-2xl border border-white bg-white/95 px-3 py-2.5 shadow-brand-card`}
-                >
-                  <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      item.color === "purple"
-                        ? "bg-purple-100 text-purple-700"
-                        : item.color === "green"
-                          ? "bg-emerald-100 text-emerald-600"
-                          : item.color === "blue"
-                            ? "bg-blue-100 text-blue-700"
-                            : "bg-orange-100 text-orange-600"
-                    }`}
-                  >
-                    <Icon size={20} />
-                  </div>
-                  <span className="text-[10px] font-extrabold leading-tight text-slate-900 sm:text-[11px]">
-                    {item.title}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+    <ProjectLabs/>
 
       {/* AUTOMATION SHOWCASE */}
       <section className="mx-auto max-w-[1450px] px-5 py-3 sm:px-8 lg:px-16">

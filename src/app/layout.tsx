@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Outfit, Plus_Jakarta_Sans,Poppins } from 'next/font/google';
 import './globals.css';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -44,7 +46,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} ${outfit.variable}`}>
-      <body className="min-h-screen bg-[#050b1a] text-white antialiased">{children}</body>
+      <body className="min-h-screen bg-[#050b1a] text-white antialiased">
+         <Header />
+        {children}
+          <Footer />
+        </body>
     </html>
   );
 }
