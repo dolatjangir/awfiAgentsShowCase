@@ -84,7 +84,7 @@ const menuCategories: MenuCategory[] = [
       {
         label: "AI Calling Agent",
         description: "Automate inbound and outbound calls.",
-        href: "/ai-agents",
+        href: "/ai-agents/ai-calling-agent",
         icon: Phone,
       },
       {
