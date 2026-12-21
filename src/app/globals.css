@@ -173,3 +173,84 @@ a {
 .mega-menu-content {
   animation: megaMenuEnter 250ms ease-out both;
 }
+
+
+/* ===== AI Calling Agent Page — Hero Orb & Waves ===== */
+
+@keyframes aw-orb-pulse {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.14); opacity: 0; }
+}
+
+.aw-orb {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 26%, #7dd3fc 0%, #38bdf8 14%, #3b82f6 38%, #4f46e5 68%, #312e81 100%);
+  box-shadow: var(--shadow-orb), inset 0 0 70px rgba(255, 255, 255, 0.28), inset 0 -18px 44px rgba(30, 27, 75, 0.45);
+}
+
+.aw-orb-ring {
+  position: absolute;
+  inset: -16px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(99, 102, 241, 0.4);
+  animation: aw-orb-pulse 3.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.aw-orb-ring.r2 { inset: -36px; opacity: 0.55; animation-delay: 0.6s; }
+.aw-orb-ring.r3 { inset: -58px; opacity: 0.3; animation-delay: 1.2s; }
+
+/* Equalizer bars */
+@keyframes aw-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.aw-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+}
+
+.aw-eq span {
+  width: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #bfdbfe 100%);
+  transform-origin: bottom;
+  animation: aw-eq 1.1s ease-in-out infinite;
+}
+
+/* Flowing background waves */
+@keyframes aw-wave-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.aw-wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  animation: aw-wave-slide 14s linear infinite;
+  pointer-events: none;
+}
+
+.aw-wave.w2 { animation-duration: 20s; animation-direction: reverse; opacity: 0.55; }
+
+/* Player waveform active bars */
+@keyframes aw-bar {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+.aw-bar-live {
+  transform-origin: center;
+  animation: aw-bar 0.9s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .aw-orb { width: 160px; height: 160px; }
+}
