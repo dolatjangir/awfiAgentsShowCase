@@ -40,6 +40,7 @@ type MenuItem = {
   description: string;
   href: string;
   icon: LucideIcon;
+   image?: string;
 };
 
 type MenuCategory = {
@@ -63,7 +64,7 @@ function BrandLogo() {
         className="h-12 w-12 object-contain"
       />
 
-      <span className="text-[21px] font-extrabold tracking-tight text-[#101944]">
+      <span className="text-[21px] font-bold tracking-tight text-[#101944]">
         AI WorksForce
       </span>
     </div>
@@ -80,44 +81,50 @@ const menuCategories: MenuCategory[] = [
     label: "AI Agents",
     icon: Bot,
     description: "Intelligent AI agents that work for your business.",
-    items: [
-      {
-        label: "Data Mining Agent",
-        description: "Research, insights and data intelligence.",
-        href: "/ai-agents/data-mining-agent",
-        icon: Phone,
-      },
-      {
-        label: "Lead Qualification Agent",
-        description: "Qualify leads and schedule appointments.",
-        href: "/ai-agents/lead-qualification-agent",
-        icon: MessageSquare,
-      },
-      {
-        label: "Script Agent",
-        description: "Qualify leads and create personalized scripts.",
-        href: "/ai-agents/script-agent",
-        icon: Users,
-      },
-      {
-        label: "AI Calling Agent",
-        description: "Automate inbound and outbound calls.",
-        href: "/ai-agents/ai-calling-agent",
-        icon: BrainCircuit,
-      },
-      {
-        label: "AI Follow-up Agent",
-        description: "Deliver intelligent follow-ups and nurture leads.",
-        href: "/ai-agents/ai-follow-up-agent",
-        icon: Headphones,
-      },
-      {
-        label: "Ai Genie Agent",
-        description: "Build agents for Enquiry about leads",
-        href: "/ai-agents/ai-genie-agent",
-        icon: Sparkles,
-      },
-    ],
+  items: [
+  {
+    label: "Data Mining Agent",
+    description: "Research, insights and data intelligence.",
+    href: "/ai-agents/data-mining-agent",
+    icon: Phone,
+    image: "/img-1.png",
+  },
+  {
+    label: "Lead Qualification Agent",
+    description: "Qualify leads and schedule appointments.",
+    href: "/ai-agents/lead-qualification-agent",
+    icon: MessageSquare,
+    image: "/img-2.png",
+  },
+  {
+    label: "Ai Script Agent",
+    description: "Qualify leads and create personalized scripts.",
+    href: "/ai-agents/ai-script-agent",
+    icon: Users,
+    image: "/img-3.png",
+  },
+  {
+    label: "AI Calling Agent",
+    description: "Automate inbound and outbound calls.",
+    href: "/ai-agents/ai-calling-agent",
+    icon: BrainCircuit,
+    image: "/img-4.png",
+  },
+  {
+    label: "AI Follow-up Agent",
+    description: "Deliver intelligent follow-ups and nurture leads.",
+    href: "/ai-agents/ai-follow-up-agent",
+    icon: Headphones,
+    image: "/img-555.png",
+  },
+  {
+    label: "Ai Genie Agent",
+    description: "Build agents for Enquiry about leads",
+    href: "/ai-agents/ai-genie-agent",
+    icon: Sparkles,
+    image: "/img-6.png",
+  },
+],
   },
   {
     id: "use-cases",
@@ -214,7 +221,7 @@ const menuCategories: MenuCategory[] = [
 ========================================= */
 
 const directLinks = [
-  { label: "Automations", href: "/automations", icon: Workflow },
+  { label: "Automation", href: "/automation", icon: Workflow },
   { label: "Showcase", href: "/showcase", icon: PlayCircle },
 ];
 
@@ -243,7 +250,7 @@ function MegaMenu({
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-8 rounded-full bg-gradient-to-r from-indigo-600 to-blue-500" />
 
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-indigo-600">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">
               Explore {activeCategory.label}
             </span>
           </div>
@@ -284,14 +291,24 @@ function MegaMenu({
               >
                 {/* ICON */}
 
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 text-indigo-600 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-indigo-600 group-hover:to-blue-600 group-hover:text-white">
-                  <Icon size={22} />
-                </span>
+                {/* IMAGE / ICON */}
+
+<span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 transition-all duration-300 group-hover:shadow-md">
+  {item.image ? (
+    <img
+      src={item.image}
+      alt={item.label}
+      className="h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-110"
+    />
+  ) : (
+    <Icon size={22} className="text-indigo-600" />
+  )}
+</span>
 
                 {/* TEXT */}
 
                 <span className="min-w-0 pt-0.5">
-                  <span className="flex items-center gap-1.5 text-[15px] font-extrabold text-slate-800 transition-colors group-hover:text-indigo-700">
+                  <span className="flex items-center gap-1.5 text-[15px] font-bold text-slate-800 transition-colors group-hover:text-indigo-700">
                     {item.label}
 
                     <ArrowUpRight
@@ -510,7 +527,7 @@ export default function Header() {
 
         <div className="hidden shrink-0 xl:block">
           <Link
-            href="/contact"
+            href="/book-demo"
             onClick={closeMenu}
             className="bg-brand-gradient shadow-brand-btn flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
           >
@@ -633,7 +650,7 @@ export default function Header() {
             {/* MOBILE CTA */}
 
             <Link
-              href="/contact"
+              href="/book-demo"
               onClick={closeMenu}
               className="bg-brand-gradient mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-center text-sm font-bold text-white"
             >

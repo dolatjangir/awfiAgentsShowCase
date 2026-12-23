@@ -10,6 +10,7 @@ import { ArrowRight, AudioLines, ArrowLeft,
   X,
    Bot, Calendar, CheckCircle2, ChevronDown, Contact, Database, Download, FileText, Filter, Home, Info, Layers, Link2, MessageSquare, MoreVertical, Play, Search, Settings, ThumbsUp, UserRound, Users, Workflow, Zap, type LucideIcon } from "lucide-react";
 import SocialMiningAgentWorkspace from "@/components/MiningAgentWorkspace";
+import HeroSection from "@/components/dataminingHero";
 
 type Platform = "Facebook" | "Instagram" | "LinkedIn" | "Reddit";
 type Status = "New" | "Reviewed" | "Archived";
@@ -159,66 +160,7 @@ const handleFetchAll = async () => {
   return (
     <main className="bg-page-backdrop min-h-screen overflow-x-clip">
       {/* HERO: header + content fill exactly one screen on desktop */}
-      <section className="relative flex min-h-screen flex-col lg:h-screen lg:min-h-[640px]">
-        <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1024 440" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="var(--brand-indigo)" stopOpacity=".13" />
-              <stop offset="1" stopColor="var(--brand-sky)" stopOpacity=".02" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#wave)" d="M0 150C25 110 60 88 105 100C165 115 170 190 250 215C310 235 350 205 400 230V440H0Z" />
-          <path fill="url(#wave)" d="M1024 70C960 80 945 155 885 175C830 195 790 170 735 215C690 250 650 260 600 260V440H1024Z" />
-          <path fill="url(#wave)" d="M0 330C150 260 290 390 500 350S850 270 1024 340V440H0Z" />
-        </svg>
-
-        {/* <header className="relative z-30 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 leading-tight">
-            <AudioLines className="size-9 text-(--brand-blue)" />
-            <span><b className="block text-xl">AWFI</b><span className="text-[11px] font-bold">AI WorksForce</span></span>
-          </Link>
-          <nav className="order-last flex w-full flex-wrap justify-center gap-6 text-xs font-bold md:order-none md:w-auto">
-            {Object.entries(nav).map(([label, items]) => (
-              <div key={label} className="relative">
-                <button onClick={() => setOpen(open === label ? "" : label)} aria-expanded={open === label} className="flex items-center gap-1">{label}<ChevronDown className="size-3.5" /></button>
-                {open === label && (
-                  <div className={`mega-menu-panel absolute left-0 top-7 w-44 p-2 ${card}`}>
-                    {items.map((i) => <Link key={i} href={slug(i)} className="block rounded-md p-2 hover:bg-(--bg-lavender-tint)">{i}</Link>)}
-                  </div>
-                )}
-              </div>
-            ))}
-            <Link href="/pricing">Pricing</Link>
-          </nav>
-          <div className="flex gap-3 text-xs font-bold">
-            <Link href="/book-demo" className="rounded-lg border border-(--text-primary) px-4 py-2">Book a Demo</Link>
-            <Link href="/get-started" className="bg-brand-gradient shadow-brand-btn flex items-center gap-1 rounded-lg px-4 py-2 text-white">Get Started<ArrowRight className="size-4" /></Link>
-          </div>
-        </header> */}
-
-        <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center px-4  pt-20 pb-4 text-center">
-          <span className="flex items-center gap-2 rounded-full bg-(--bg-lavender-pill) px-4 py-1.5 text-sm font-bold"><Database className="size-4 text-(--brand-blue)" />AI Data Mining Agent</span>
-          <h1 className="mt-2 text-3xl font-bold leading-tight md:text-5xl">
-            Extract Real Leads &amp; Business Data<br />from <span className="text-brand-gradient underline decoration-(--brand-blue) decoration-2 underline-offset-8">Social Media with AI</span>
-          </h1>
-          <p className="mt-3 max-w-lg text-sm text-(--text-secondary) md:text-base">Scrap, collect and organize valuable leads and opportunities from Facebook, Instagram, LinkedIn and Reddit — all in one place.</p>
-          <div className="relative mt-2 flex w-full flex-1 flex-col lg:min-h-0">
-            <div className="relative h-72 lg:mx-52 lg:h-auto lg:flex-1">
-  {/* Soft faded background glow */}
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div className="h-[85%] w-[90%] rounded-full bg-gradient-to-br from-blue-700/50 via-indigo-400/35 to-purple-700/20 blur-[65px]" />
-    </div>
-
-              <Image src="/data-mining-agent-hero-img.png" alt="AI data mining robot with social media platforms" fill priority sizes="(min-width:1024px) 600px, 100vw" className="object-contain" />
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:contents">
-              {features.map(([Icon, text, pos]) => (
-                <div key={text} className={`${card} ${pos} flex items-center gap-3 p-3.5 text-left text-[13px] font-bold lg:absolute lg:w-48`}><Icon className="size-7 shrink-0 text-(--brand-blue)" />{text}</div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+     <HeroSection/>
 
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-6">
         <section>
@@ -240,11 +182,8 @@ const handleFetchAll = async () => {
             ))}
           </ol>
         </section>
-
- <section
-  id="dashboard"
-  className="h-screen min-h-[640px] w-full overflow-hidden scroll-mt-0"
->
+<section id="dashboard" className="h-dvh min-h-[480px] w-full overflow-hidden pt-13 pb-4">
+  <h1 className="mb-4 text-3xl font-bold">AI Data Mining Agent Workspace preview</h1>
   <SocialMiningAgentWorkspace />
 </section>
 
@@ -252,7 +191,8 @@ const handleFetchAll = async () => {
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {platforms.map((p) => (
             <button key={p} disabled={busy} onClick={() => { choose(p); document.getElementById("dashboard")?.scrollIntoView(); }} className={`${card} flex items-start gap-3 p-4 text-left`}>
-              <Brand name={p} /><span className="text-[11px]"><b className="mb-2 block text-sm">{p} Scraper</b>{config[p].card}</span>
+              <Brand name={p} />
+              <span className="text-[11px]"><b className="mb-2 block text-sm">{p} Scraper</b>{config[p].card}</span>
             </button>
           ))}
         </section>

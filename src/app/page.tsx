@@ -16,6 +16,7 @@ import {
   Maximize, MessageCircle, Menu, MessageSquareMore, Phone, Send, Star, BarChart3, PhoneCall, Filter, X, Play, Search, Sparkles, Target, Users,
   Volume2, Workflow, Zap, type LucideIcon,
 } from 'lucide-react';
+import WorkflowSection from '@/components/WorkflowSection';
 
 /* Colors come from global.css */
 const theme = {
@@ -43,7 +44,7 @@ const FEATURES: [LucideIcon, string, string][] = [
   [Star, '4.8/5', 'Customer Satisfaction'],
 ];
 
-const screen = 'relative flex flex-col overflow-hidden border-b border-[var(--border-lavender)] px-8 py-6 lg:h-screen lg:min-h-[560px] lg:py-4';
+const screen = 'relative flex flex-col overflow-hidden  px-8 py-6 lg:h-screen lg:min-h-[560px] lg:py-4';
 
 /* Scales a desktop section so it always fits one viewport. Mobile keeps natural height. */
 function Fit({ children }: { children: React.ReactNode }) {
@@ -347,27 +348,7 @@ export default function AwfiLandingPage({ videos = {} }: { videos?: { funnel?: s
     <div style={theme} className="bg-[#fff] overflow-x-hidden text-[var(--ink)]">
       <section className={screen}>
         <HeroWaves />
-      <header className="relative z-20 mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4 py-3">
-        <a href="#" className="flex items-center gap-2">
-          <AudioLines className="h-9 w-9 text-[var(--blue)]" />
-          <span className="text-2xl font-extrabold leading-none">AWFI<small className="block text-[10px] font-bold">AI WorksForce</small></span>
-        </a>
-        <nav className="hidden gap-7 text-[13px] font-bold lg:flex">
-          {NAV.map((n) => (
-            <a key={n} href="#" className="flex items-center gap-1">{n}{HAS_MENU.includes(n) && <ChevronDown className="h-3.5 w-3.5" />}</a>
-          ))}
-        </nav>
-        <div className="flex gap-3 text-[13px]">
-          <a href="#" className={`${btn} hidden border border-[var(--ink)] px-4 py-2 sm:inline-flex`}>Book a Demo</a>
-          <a href="#" className={`${primary} px-4 py-2`}>Get Started<ArrowRight className="h-4 w-4" /></a>
-          <button type="button" className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-        </div>
-        {open && (
-          <nav className={`${card} absolute inset-x-0 top-full flex flex-col gap-3 p-4 font-bold lg:hidden`}>
-            {NAV.map((n) => <a key={n} href="#" onClick={() => setOpen(false)}>{n}</a>)}
-          </nav>
-        )}
-      </header>
+   
 
       <Fit>
       <div className="text-center">
@@ -395,7 +376,7 @@ export default function AwfiLandingPage({ videos = {} }: { videos?: { funnel?: s
       </div>
       </Fit>
       </section>
-
+            <WorkflowSection />
       <Showcase id="funnel" icon={Filter} tag="LEAD TO CUSTOMER" title="AI-Powered" accent="Lead Funnel" end="That Converts"
         text="Automate your entire lead journey — from finding leads to qualifying, nurturing, and turning them into customers with AI agents."
         points={['Generate high-intent leads automatically', <span key="q" className="flex flex-wrap items-center gap-2">Check and qualify each lead{[['Hot', '#FFD9D9'], ['Warm', '#FFEBB8'], ['Cold', '#D5E4FF']].map(([l, bg]) => <b key={l} style={{ background: bg }} className="rounded-full px-2 text-xs">{l}</b>)}</span>, 'Manage and nurture leads with AI', 'Move qualified leads toward conversion']}
