@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,6 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ChevronLeft,
   Menu,
   X,
   Bot,
@@ -26,8 +26,16 @@ import {
   Newspaper,
   Headphones,
   Sparkles,
-  Globe,
   PlayCircle,
+  CalendarCheck,
+  Mail,
+  ShieldCheck,
+  Database,
+  TrendingUp,
+  FileSpreadsheet,
+  Target,
+  Layers,
+  Clock,
   type LucideIcon,
 } from "lucide-react";
 
@@ -40,7 +48,7 @@ type MenuItem = {
   description: string;
   href: string;
   icon: LucideIcon;
-   image?: string;
+  image?: string;
 };
 
 type MenuCategory = {
@@ -49,6 +57,7 @@ type MenuCategory = {
   icon: LucideIcon;
   description: string;
   items: MenuItem[];
+  extraItems?: MenuItem[];
 };
 
 /* =========================================
@@ -75,13 +84,7 @@ function BrandLogo() {
    MEGA MENU DATA
 ========================================= */
 
-const menuCategories: MenuCategory[] = [
-  {
-    id: "agents",
-    label: "AI Agents",
-    icon: Bot,
-    description: "Intelligent AI agents that work for your business.",
-  items: [
+const coreAgentItems: MenuItem[] = [
   {
     label: "Data Mining Agent",
     description: "Research, insights and data intelligence.",
@@ -124,7 +127,79 @@ const menuCategories: MenuCategory[] = [
     icon: Sparkles,
     image: "/img-6.png",
   },
-],
+];
+
+const moreAgentItems: MenuItem[] = [
+  {
+    label: "Appointment Booking Agent",
+    description: "Sync calendars, confirm slots, and reduce no-shows.",
+    href: "/ai-agents/appointment-booking-agent",
+    icon: CalendarCheck,
+  },
+  {
+    label: "Email Outreach Agent",
+    description: "Send personalized cold and warm email sequences.",
+    href: "/ai-agents/email-outreach-agent",
+    icon: Mail,
+  },
+  {
+    label: "WhatsApp Concierge Agent",
+    description: "Handle instant replies, catalogs, and FAQs on WhatsApp.",
+    href: "/ai-agents/whatsapp-concierge-agent",
+    icon: MessageSquare,
+  },
+  {
+    label: "CRM Hygiene Agent",
+    description: "Deduplicate records, enrich profiles, and log notes.",
+    href: "/ai-agents/crm-hygiene-agent",
+    icon: Database,
+  },
+  {
+    label: "Proposal & Quote Agent",
+    description: "Draft accurate pricing tiers and proposals in seconds.",
+    href: "/ai-agents/proposal-quote-agent",
+    icon: FileSpreadsheet,
+  },
+  {
+    label: "Deal Intelligence Agent",
+    description: "Score pipeline risk and surface next-best actions.",
+    href: "/ai-agents/deal-intelligence-agent",
+    icon: TrendingUp,
+  },
+  {
+    label: "Account Expansion Agent",
+    description: "Spot upsell and cross-sell signals across customers.",
+    href: "/ai-agents/account-expansion-agent",
+    icon: Target,
+  },
+  {
+    label: "Onboarding Agent",
+    description: "Guide new customers through setup and checklists.",
+    href: "/ai-agents/onboarding-agent",
+    icon: Layers,
+  },
+  {
+    label: "Compliance & QA Agent",
+    description: "Audit call transcripts and messages for policy fit.",
+    href: "/ai-agents/compliance-qa-agent",
+    icon: ShieldCheck,
+  },
+  {
+    label: "Reactivation Agent",
+    description: "Re-engage dormant leads with timely offers.",
+    href: "/ai-agents/reactivation-agent",
+    icon: Clock,
+  },
+];
+
+const menuCategories: MenuCategory[] = [
+  {
+    id: "agents",
+    label: "AI Agents",
+    icon: Bot,
+    description: "Intelligent AI agents that work for your business.",
+    items: coreAgentItems,
+    extraItems: moreAgentItems,
   },
   {
     id: "use-cases",
@@ -232,54 +307,92 @@ const directLinks = [
 function MegaMenu({
   activeMenu,
   closeMenu,
+  showMoreAgents,
+  setShowMoreAgents,
 }: {
   activeMenu: string;
   closeMenu: () => void;
+  showMoreAgents: boolean;
+  setShowMoreAgents: (value: boolean | ((prev: boolean) => boolean)) => void;
 }) {
   const activeCategory =
     menuCategories.find((item) => item.id === activeMenu) ??
     menuCategories[0];
 
+  const isAgentsCategory = activeCategory.id === "agents";
+  const hasExtraItems = Boolean(activeCategory.extraItems?.length);
+  const displayedItems =
+    isAgentsCategory && showMoreAgents && activeCategory.extraItems
+      ? activeCategory.extraItems
+      : activeCategory.items;
+
+  const totalCount =
+    activeCategory.items.length + (activeCategory.extraItems?.length ?? 0);
+
   return (
     <div className="absolute left-1/2 top-full hidden w-[min(1250px,calc(100vw-40px))] -translate-x-1/2 pt-3 xl:block">
-      <div className="mega-menu-panel overflow-hidden rounded-[24px] border border-indigo-100/80 bg-white shadow-[0_25px_80px_rgba(36,49,112,0.16)]">
+      <div className="mega-menu-panel flex max-h-[calc(100dvh-96px)] flex-col overflow-hidden rounded-[24px] border border-indigo-100/80 bg-white shadow-[0_25px_80px_rgba(36,49,112,0.16)]">
+        {/* MENU HEADER (PINNED) */}
 
-        {/* MENU HEADER */}
-
-        <div className="border-b border-indigo-100/70 px-8 py-6">
+        <div className="shrink-0 border-b border-indigo-100/70 px-7 py-4">
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-8 rounded-full bg-gradient-to-r from-indigo-600 to-blue-500" />
 
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">
-              Explore {activeCategory.label}
+              {isAgentsCategory && showMoreAgents
+                ? "Specialized AI Agents (7–16)"
+                : `Explore ${activeCategory.label}`}
             </span>
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-4">
+          <div className="mt-1.5 flex items-center justify-between gap-4">
             <div>
-              <h3 className="text-2xl font-black tracking-tight text-[#101944]">
-                {activeCategory.label}
+              <h3 className="text-xl font-black tracking-tight text-[#101944]">
+                {isAgentsCategory && showMoreAgents
+                  ? "More AI Agents"
+                  : activeCategory.label}
                 <span className="text-indigo-600">.</span>
               </h3>
 
-              <p className="mt-1.5 text-sm text-slate-500">
-                {activeCategory.description}
+              <p className="mt-0.5 text-sm text-slate-500">
+                {isAgentsCategory && showMoreAgents
+                  ? "Additional workflow, outreach, and operations agents ready to deploy."
+                  : activeCategory.description}
               </p>
             </div>
 
-            <span className="hidden rounded-full bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 sm:block">
-              {activeCategory.items.length} Solutions
-            </span>
+            <div className="hidden items-center gap-2.5 sm:flex">
+              {isAgentsCategory && hasExtraItems && showMoreAgents && (
+                <button
+                  type="button"
+                  onClick={() => setShowMoreAgents(false)}
+                  className="flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-4 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-50"
+                >
+                  <ChevronLeft size={14} />
+                  Core 6 Agents
+                </button>
+              )}
+
+              <span className="rounded-full bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700">
+                {isAgentsCategory
+                  ? `${displayedItems.length} of ${totalCount} Agents`
+                  : `${activeCategory.items.length} Solutions`}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* MENU ITEMS */}
+        {/* MENU ITEMS (SCROLLABLE IF NEEDED) */}
 
         <div
-          key={activeCategory.id}
-          className="mega-menu-content grid grid-cols-2 gap-3 p-6 lg:grid-cols-3 lg:gap-4 lg:p-7"
+          key={`${activeCategory.id}-${showMoreAgents ? "more" : "core"}`}
+          className={`mega-menu-content grid min-h-0 flex-1 gap-2.5 overflow-y-auto p-5 ${
+            isAgentsCategory && showMoreAgents
+              ? "grid-cols-2 lg:grid-cols-4"
+              : "grid-cols-2 lg:grid-cols-3"
+          } lg:gap-3 lg:p-6`}
         >
-          {activeCategory.items.map((item) => {
+          {displayedItems.map((item) => {
             const Icon = item.icon;
 
             return (
@@ -287,37 +400,35 @@ function MegaMenu({
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-100 hover:bg-indigo-50/70 hover:shadow-[0_8px_25px_rgba(79,70,229,0.07)]"
+                className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-100 hover:bg-indigo-50/70 hover:shadow-[0_8px_25px_rgba(79,70,229,0.07)]"
               >
-                {/* ICON */}
-
                 {/* IMAGE / ICON */}
 
-<span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 transition-all duration-300 group-hover:shadow-md">
-  {item.image ? (
-    <img
-      src={item.image}
-      alt={item.label}
-      className="h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-110"
-    />
-  ) : (
-    <Icon size={22} className="text-indigo-600" />
-  )}
-</span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 transition-all duration-300 group-hover:shadow-md">
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.label}
+                      className="h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-110"
+                    />
+                  ) : (
+                    <Icon size={20} className="text-indigo-600" />
+                  )}
+                </span>
 
                 {/* TEXT */}
 
-                <span className="min-w-0 pt-0.5">
-                  <span className="flex items-center gap-1.5 text-[15px] font-bold text-slate-800 transition-colors group-hover:text-indigo-700">
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1.5 text-[14px] font-bold text-slate-800 transition-colors group-hover:text-indigo-700">
                     {item.label}
 
                     <ArrowUpRight
-                      size={15}
+                      size={14}
                       className="shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                     />
                   </span>
 
-                  <span className="mt-1.5 block text-[13px] leading-[1.7] text-slate-500">
+                  <span className="mt-0.5 block text-[12.5px] leading-[1.45] text-slate-500">
                     {item.description}
                   </span>
                 </span>
@@ -325,6 +436,36 @@ function MegaMenu({
             );
           })}
         </div>
+
+        {/* MORE AGENTS FOOTER BAR (PINNED) */}
+
+        {isAgentsCategory && hasExtraItems && (
+          <div className="flex shrink-0 items-center justify-between border-t border-indigo-100/70 bg-indigo-50/40 px-7 py-3.5">
+            <p className="text-xs font-medium text-slate-600">
+              {showMoreAgents
+                ? "Viewing the additional 10 specialized agents."
+                : "Need more coverage? Switch to the other 10 specialized agents."}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setShowMoreAgents((prev) => !prev)}
+              className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700"
+            >
+              {showMoreAgents ? (
+                <>
+                  <ChevronLeft size={15} />
+                  Back to 6 Core Agents
+                </>
+              ) : (
+                <>
+                  More Agents ({activeCategory.extraItems?.length})
+                  <ArrowRight size={15} />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -339,6 +480,7 @@ export default function Header() {
   const [visible, setVisible] = useState(true);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileCategory, setMobileCategory] = useState<string | null>(null);
+  const [showMoreAgents, setShowMoreAgents] = useState(false);
 
   const lastScrollY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
@@ -349,12 +491,17 @@ export default function Header() {
     setActiveMenu(null);
     setMobileMenu(false);
     setMobileCategory(null);
+    setShowMoreAgents(false);
   };
 
   /* TOGGLE DESKTOP MENU */
 
   const toggleMenu = (id: string) => {
-    setActiveMenu((current) => (current === id ? null : id));
+    setActiveMenu((current) => {
+      const next = current === id ? null : id;
+      if (next !== "agents") setShowMoreAgents(false);
+      return next;
+    });
   };
 
   /* =========================================
@@ -375,6 +522,7 @@ export default function Header() {
         setActiveMenu(null);
         setMobileMenu(false);
         setMobileCategory(null);
+        setShowMoreAgents(false);
       } else if (difference < -5) {
         setVisible(true);
       }
@@ -402,6 +550,7 @@ export default function Header() {
         !headerRef.current.contains(event.target as Node)
       ) {
         setActiveMenu(null);
+        setShowMoreAgents(false);
       }
     };
 
@@ -434,7 +583,6 @@ export default function Header() {
       {/* HEADER BAR */}
 
       <div className="relative z-20 mx-auto flex h-[70px] max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-10">
-
         {/* LOGO */}
 
         <Link href="/" className="shrink-0" onClick={closeMenu}>
@@ -445,10 +593,12 @@ export default function Header() {
 
         <div
           className="relative hidden h-full flex-1 items-center justify-center xl:flex"
-          onMouseLeave={() => setActiveMenu(null)}
+          onMouseLeave={() => {
+            setActiveMenu(null);
+            setShowMoreAgents(false);
+          }}
         >
           <nav className="flex items-center gap-1">
-
             {/* HOME */}
 
             <Link
@@ -469,8 +619,14 @@ export default function Header() {
                 <button
                   key={item.id}
                   type="button"
-                  onMouseEnter={() => setActiveMenu(item.id)}
-                  onFocus={() => setActiveMenu(item.id)}
+                  onMouseEnter={() => {
+                    if (item.id !== "agents") setShowMoreAgents(false);
+                    setActiveMenu(item.id);
+                  }}
+                  onFocus={() => {
+                    if (item.id !== "agents") setShowMoreAgents(false);
+                    setActiveMenu(item.id);
+                  }}
                   onClick={() => toggleMenu(item.id)}
                   aria-expanded={isActive}
                   aria-haspopup="true"
@@ -519,6 +675,8 @@ export default function Header() {
             <MegaMenu
               activeMenu={activeMenu}
               closeMenu={closeMenu}
+              showMoreAgents={showMoreAgents}
+              setShowMoreAgents={setShowMoreAgents}
             />
           )}
         </div>
@@ -559,7 +717,6 @@ export default function Header() {
       {mobileMenu && (
         <div className="absolute left-0 right-0 top-full max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-indigo-100 bg-white p-5 shadow-xl xl:hidden">
           <nav className="flex flex-col gap-2">
-
             {/* HOME */}
 
             <Link
@@ -575,6 +732,11 @@ export default function Header() {
             {menuCategories.map((category) => {
               const Icon = category.icon;
               const isOpen = mobileCategory === category.id;
+              const isAgents = category.id === "agents";
+              const mobileItems =
+                isAgents && showMoreAgents && category.extraItems
+                  ? category.extraItems
+                  : category.items;
 
               return (
                 <div
@@ -605,7 +767,7 @@ export default function Header() {
 
                   {isOpen && (
                     <div className="space-y-1 border-t border-indigo-100 bg-indigo-50/50 p-2">
-                      {category.items.map((item) => {
+                      {mobileItems.map((item) => {
                         const ItemIcon = item.icon;
 
                         return (
@@ -623,6 +785,19 @@ export default function Header() {
                           </Link>
                         );
                       })}
+
+                      {isAgents && category.extraItems && (
+                        <button
+                          type="button"
+                          onClick={() => setShowMoreAgents((prev) => !prev)}
+                          className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-700"
+                        >
+                          {showMoreAgents
+                            ? "Back to 6 Core Agents"
+                            : `More Agents (${category.extraItems.length})`}
+                          <ArrowRight size={14} />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>

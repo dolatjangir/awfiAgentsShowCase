@@ -97,7 +97,7 @@ const voice = "M2 10v4M7 6v12M12 2v20M17 7v10M22 10v4";
 
 function Robot() {
   return (
-    <svg role="img" aria-label="AI Genie robot" viewBox="0 0 300 320" className="float w-full drop-shadow-[0_22px_22px_rgba(76,29,200,.28)]">
+    <svg role="img" aria-label="AI Genie robot" viewBox="0 0 300 320" className=" w-full drop-shadow-[0_22px_22px_rgba(76,29,200,.28)]">
       <defs>
         <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stopColor="#fff" /><stop offset="1" stopColor="#b9bdf5" /></linearGradient>
         <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#6d4df5" /><stop offset="1" stopColor="#a78bfa" stopOpacity=".15" /></linearGradient>

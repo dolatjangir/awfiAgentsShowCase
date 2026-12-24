@@ -132,7 +132,7 @@ function HeroArt() {
       ))}
 
       {sides.map((side) => (
-        <g key={side.key} className="float" style={delay(side.delay)}>
+        <g key={side.key} className="" style={delay(side.delay)}>
           <g transform={side.flip}>
             <path d="M58 64Q56 55 66 54L218 40Q229 39 229 50L235 180L70 188Q62 188 61 180Z" fill="#20244f" stroke="#aab2f5" strokeWidth="2" />
             <path d="M66 64L220 49L225 171L70 179Z" fill="url(#au-screen)" />
@@ -144,7 +144,7 @@ function HeroArt() {
         </g>
       ))}
 
-      <g className="float" style={delay(0)}>
+      <g className="" style={delay(0)}>
         <g transform="translate(146 100) skewY(-5)">
           <image href={LOGOS["n8n"]} x="-54" y="-20" width="58" height="32" />
           <text x="10" y="6" fontSize="27" fontWeight="800" fill="#0b1050">n8n</text>
@@ -152,7 +152,7 @@ function HeroArt() {
           {[[-58, 39], [-28, 39], [2, 21], [28, 24], [54, 44]].map(([x, y]) => <rect key={x} x={x} y={y} width="12" height="12" rx="3" fill="#fff" stroke="#6d5cf5" strokeWidth="2" />)}
         </g>
       </g>
-      <g className="float" style={delay(1.4)}>
+      <g className="" style={delay(1.4)}>
         <g transform="translate(414 100) skewY(5)">
           <image href={LOGOS["python"]} x="-56" y="-24" width="40" height="40" />
           <text x="-10" y="5" fontSize="21" fontWeight="800" fill="#0b1050">Python</text>
@@ -193,7 +193,7 @@ const stats: [string, string, LucideIcon, string][] = [
 function Hero() {
   return (
     <div className="bg-[radial-gradient(ellipse_at_80%_20%,#d9d6ff,transparent_55%),linear-gradient(#fff,#f7f8ff)]">
-      <section className={`${wrap} grid items-center gap-6 py-5 lg:grid-cols-[1fr_1.15fr]`}>
+      <section className={`${wrap} grid items-center gap-6 pb-5 pt-20 lg:grid-cols-[1fr_1.15fr]`}>
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800"><Settings className="size-4 animate-spin [animation-duration:5s]" />Automation & AI Projects</p>
           <h1 className="mt-3 text-[clamp(1.7rem,6vw,2.25rem)] font-extrabold leading-[1.15] tracking-tight">Real Automations & AI Projects<br />Built with <span className="text-[#f0326c]">n8n</span> and <span className="text-[#1463ff]">Python</span></h1>
@@ -375,7 +375,7 @@ function Closing() {
       <section className={`${wrap} py-3`}>
         <Reveal>
           <div className="relative flex items-center gap-8 overflow-hidden rounded-3xl bg-linear-to-r from-[#1b2fc0] via-[#1a1fa0] to-[#3a10c8] px-6 py-6 text-white">
-            <svg aria-hidden viewBox="0 0 200 110" className="float hidden w-48 shrink-0 md:block">
+            <svg aria-hidden viewBox="0 0 200 110" className="hidden w-48 shrink-0 md:block">
               <rect x="30" y="8" width="112" height="76" rx="8" fill="#e0e7ff" /><rect x="37" y="15" width="98" height="62" rx="4" fill="#2438c9" />
               <path d="M70 34 56 46l14 12M102 34l14 12-14 12M92 30 80 62" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
               <path d="M14 86h144l-10 12H24Z" fill="#a5b4fc" />
@@ -413,7 +413,7 @@ export default function AutomationPage() {
   return (
     <div className={`${font.className} au min-h-screen overflow-x-clip bg-[#fbfbff] text-[#0b1050]`}>
       <style>{css}</style>
-      <Header />
+      
       <main>
         <Hero />
         <Tabs />
